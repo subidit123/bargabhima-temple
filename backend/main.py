@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import io
 import os
+from pathlib import Path
 import secrets
 import smtplib
 from email.message import EmailMessage
@@ -14,14 +15,12 @@ from apscheduler.triggers.cron import CronTrigger
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 import pytz
 import razorpay
-from pathlib import Path
-from fastapi.staticfiles import StaticFiles
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-
 
 IST = pytz.timezone("Asia/Kolkata")
 ADMIN_USER = os.getenv("TEMPLE_ADMIN_USER", "admin")
@@ -44,11 +43,6 @@ rzp_client = (
 )
 
 app = FastAPI(title="Maa Bargabhima Temple API")
-
-# ... tomar sob /api/... routes ekhane thakbe ...
-
-if BASE_DIR.exists():
-    app.mount("/", StaticFiles(directory=BASE_DIR, html=True), name="frontend")
 
 app.add_middleware(
     CORSMiddleware,
@@ -404,7 +398,7 @@ def create_puja(payload: PujaBookingIn):
         "mobile": payload.mobile,
         "date": payload.date,
         "mode": payload.mode,
-        "address": model_address if (model_address := payload.address.strip() if delivery else "N/A") else "N/A",
+        "address": payload.address.strip() if delivery else "N/A",
         "offering": payload.offering,
         "total": 10 + payload.offering + delivery,
         "created_at": datetime.now(IST).isoformat(),
@@ -489,3 +483,7 @@ def start_scheduler():
 def stop_scheduler():
     if scheduler.running:
         scheduler.shutdown(wait=False)
+
+
+if BASE_DIR.exists():
+    app.mount("/", StaticFiles(directory=BASE_DIR, html=True), name="frontend")

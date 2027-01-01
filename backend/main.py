@@ -21,7 +21,7 @@ from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-app.mount("/", StaticFiles(directory=BASE_DIR, html=True), name="frontend")
+
 
 IST = pytz.timezone("Asia/Kolkata")
 ADMIN_USER = os.getenv("TEMPLE_ADMIN_USER", "admin")
@@ -43,7 +43,12 @@ rzp_client = (
     else None
 )
 
-app = FastAPI(title="Bargabhima Temple Backend", version="1.0.0")
+app = FastAPI(title="Maa Bargabhima Temple API")
+
+# ... tomar sob /api/... routes ekhane thakbe ...
+
+if BASE_DIR.exists():
+    app.mount("/", StaticFiles(directory=BASE_DIR, html=True), name="frontend")
 
 app.add_middleware(
     CORSMiddleware,

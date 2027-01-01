@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shri Shri Maa Bargabhima Temple, Tamluk | www.maaborgobhimatemple.com</title>
+
+  <!-- Google Fonts: Poppins + Noto Sans Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome 6 -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: '#5B0A1A',
+            'maroon-dark': '#3A0510',
+            saffron: '#E65100',
+            gold: '#D4AF37',
+            'gold-light': '#F4D57B',
+            'gold-pale': '#FFF6D8',
+            cream: '#FFF9F0',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'Noto Sans Bengali', 'sans-serif'],
+            bengali: ['Noto Sans Bengali', 'Poppins', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Poppins', 'Noto Sans Bengali', sans-serif;
+      background-color: #FFF9F0;
+      color: #291815;
+    }
+
+    html[lang="bn"] body {
+      font-family: 'Noto Sans Bengali', 'Poppins', sans-serif;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      filter: brightness(0.22) contrast(1.08);
+      transform: scale(1);
+      transition: opacity 1.2s ease-in-out, transform 6.5s ease-out, filter 1.2s ease-in-out;
+      pointer-events: none;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      filter: brightness(0.28) contrast(1.12);
+      transform: scale(1.08);
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.1); }
+    }
+    .live-dot {
+      animation: livePulse 1.5s infinite;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #admin-print-area, #admin-print-area * { visibility: visible; }
+      #admin-print-area {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #fff;
+        padding: 20px;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-cream text-stone-800 antialiased overflow-x-hidden">
+
+  <!-- TOP BAR -->
+  <div class="bg-maroon-dark text-gold-pale text-xs sm:text-sm py-2 px-4 border-b border-gold/30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="flex items-center gap-1.5">
+          <i class="fa-regular fa-clock text-gold-light"></i>
+          <span data-i18n="darshanTiming">Darshan: 7:00 AM – 2:00 PM &amp; 3:00 PM – 8:30 PM (Free Walk-in)</span>
+        </span>
+        <a href="tel:9434690235" class="flex items-center gap-1.5 hover:text-gold-light transition font-medium">
+          <i class="fa-solid fa-phone text-gold-light"></i>
+          <span data-i18n="contactLabel">Contact: 9434690235</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden md:inline text-gold-light/90 font-medium">www.maaborgobhimatemple.com</span>
+        <button type="button" id="open-admin-top" class="inline-flex items-center gap-1.5 bg-gold/20 hover:bg-gold/35 text-gold-pale px-2.5 py-1 rounded-full text-xs font-semibold transition border border-gold/40">
+          <i class="fa-solid fa-user-shield"></i>
+          <span data-i18n="navAdmin">Admin</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-amber-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#home" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-maroon to-saffron text-gold-light flex items-center justify-center shadow-md shrink-0">
+          <i class="fa-solid fa-om text-lg"></i>
+        </div>
+        <div class="leading-tight truncate">
+          <div class="font-bold text-maroon text-sm sm:text-base truncate" data-i18n="brandName">Maa Bargabhima Temple</div>
+          <div class="text-[11px] text-stone-600 truncate" data-i18n="brandLocation">Tamluk, West Bengal</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-stone-700">
+        <a href="#/history" class="hover:text-maroon transition" data-i18n="navHistory">History</a>
+        <a href="#/live-aarti" class="hover:text-maroon transition" data-i18n="navAarti">Live Aarti</a>
+        <a href="#/bhog-booking" class="hover:text-maroon transition" data-i18n="navBhog">Bhog Prasad</a>
+        <a href="#/puja-booking" class="hover:text-maroon transition" data-i18n="navPuja">Normal Puja</a>
+        <a href="#/donations" class="hover:text-maroon transition" data-i18n="navDonate">Donate</a>
+        <a href="#/contact-map" class="hover:text-maroon transition" data-i18n="navMap">Location</a>
+
+        <div class="inline-flex items-center bg-amber-100 border border-amber-300 rounded-full p-0.5 ml-1" role="group" aria-label="Language Switcher">
+          <button type="button" data-lang="en" class="lang-btn lang-btn-en px-3 py-1 rounded-full text-xs font-bold transition bg-maroon text-gold-pale">EN</button>
+          <button type="button" data-lang="bn" class="lang-btn lang-btn-bn px-3 py-1 rounded-full text-xs font-bold transition text-maroon hover:bg-amber-200/70">বাংলা</button>
+        </div>
+      </nav>
+
+      <div class="flex lg:hidden items-center gap-2">
+        <div class="inline-flex items-center bg-amber-100 border border-amber-300 rounded-full p-0.5" role="group" aria-label="Language Switcher">
+          <button type="button" data-lang="en" class="lang-btn lang-btn-en px-2.5 py-1 rounded-full text-[11px] font-bold transition bg-maroon text-gold-pale">EN</button>
+          <button type="button" data-lang="bn" class="lang-btn lang-btn-bn px-2.5 py-1 rounded-full text-[11px] font-bold transition text-maroon">বাংলা</button>
+        </div>
+        <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" class="w-10 h-10 rounded-xl bg-amber-100 text-maroon flex items-center justify-center border border-amber-300">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-amber-200 px-4 py-3 space-y-2 shadow-lg">
+      <a href="#history" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-amber-100 font-medium text-stone-800" data-i18n="navHistory">History</a>
+      <a href="#live-aarti" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-amber-100 font-medium text-stone-800" data-i18n="navAarti">Live Aarti</a>
+      <a href="#bhog-booking" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-amber-100 font-medium text-stone-800" data-i18n="navBhog">Bhog Prasad</a>
+      <a href="#puja-booking" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-amber-100 font-medium text-stone-800" data-i18n="navPuja">Normal Puja</a>
+      <a href="#donations" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-amber-100 font-medium text-stone-800" data-i18n="navDonate">Donate</a>
+      <a href="#contact-map" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-amber-100 font-medium text-stone-800" data-i18n="navMap">Location</a>
+      <button type="button" id="open-admin-mobile" class="w-full text-left py-2 px-3 rounded-lg bg-maroon text-gold-pale font-semibold flex items-center gap-2">
+        <i class="fa-solid fa-user-shield"></i>
+        <span data-i18n="navAdmin">Admin Dashboard</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SLIDESHOW (MINIMUM BRIGHTNESS ACTIVE PHOTO) -->
+    <section id="home" class="relative min-h-[540px] sm:min-h-[600px] flex items-center overflow-hidden bg-maroon-dark text-white">
+      <div id="hero-slideshow" class="absolute inset-0 overflow-hidden">
+        <div class="hero-slide active" style="background-image: url('https://scontent.frdp4-2.fna.fbcdn.net/v/t39.30808-6/472760581_1883532015388427_7956845054440827141_n.jpg?stp=dst-jpg_tt6&cstp=mx720x863&ctp=s720x863&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=P_diSV6dK4YQ7kNvwGa2NXG&_nc_oc=AdqooJ-RvbRkDNgtd5QfNiUCEFiSOtN2mrlMqPuRmGs0nhpLD3mpjQGj5QWxX6LMBsaI07nLNyHRk2qZF3rughDx&_nc_zt=23&_nc_ht=scontent.frdp4-2.fna&_nc_gid=qB_-EAdKLWmpHzBxwQqWfQ&_nc_ss=7b389&oh=00_AQYXRy0snTAL6ZMSg71cj2xkAdbe-_jC113aW7MGyTBAqg&oe=6B3C6C2C');"></div>
+        <div class="hero-slide" style="background-image: url('https://cdn.mobilemandirapp.com/temples/gallery/bbd09ab362f261942d4e22c9eccd31c8.webp');"></div>
+        <div class="hero-slide" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcHT453FzJBdgvvuTDgppAnF6KRsu93SW9VyYo7xCnLoPcMlte6s3pqobQ&s=10');"></div>
+        <div class="hero-slide" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRj5GXi48yN_6JiE5JEmUZimYvANtUqwsZ5_sCOlFbauWJrKx9_ovH9SIDk&s=10');"></div>
+      </div>
+
+      <div class="absolute inset-0 bg-gradient-to-br from-maroon-dark/92 via-maroon/84 to-black/80"></div>
+
+      <button type="button" id="hero-prev" aria-label="Previous Slide" class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/45 hover:bg-black/70 text-gold-light border border-gold/40 items-center justify-center transition">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button type="button" id="hero-next" aria-label="Next Slide" class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/45 hover:bg-black/70 text-gold-light border border-gold/40 items-center justify-center transition">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full text-center">
+        <div class="inline-flex items-center gap-2 bg-gold/20 border border-gold/50 text-gold-pale px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-5 backdrop-blur-sm">
+          <i class="fa-solid fa-dharmachakra text-gold-light"></i>
+          <span data-i18n="heroBadge">51 Sacred Shakti Peethas • Ancient Tamralipta</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white drop-shadow-lg leading-tight" data-i18n="heroTitle">
+          Shri Shri Maa Bargabhima Temple
+        </h1>
+        <p class="mt-4 max-w-3xl mx-auto text-base sm:text-lg text-amber-50/95 leading-relaxed drop-shadow" data-i18n="heroSubtitle">
+          Seek the divine blessings of Goddess Bargabhima in historic Tamluk, Purba Medinipur, West Bengal. Book Bhog Prasad, Normal Puja, Watch Live Aarti, and offer Seva online.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <a href="#bhog-booking" class="inline-flex items-center gap-2 bg-saffron hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg shadow-black/25 transition">
+            <i class="fa-solid fa-bowl-food"></i>
+            <span data-i18n="heroCtaBhog">Book Bhog Prasad (₹20)</span>
+          </a>
+          <a href="#puja-booking" class="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-maroon-dark font-bold px-6 py-3 rounded-xl shadow-lg shadow-black/25 transition">
+            <i class="fa-solid fa-hands-praying"></i>
+            <span data-i18n="heroCtaPuja">Book Normal Puja (₹10)</span>
+          </a>
+          <a href="#live-aarti" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/40 font-semibold px-6 py-3 rounded-xl backdrop-blur-sm transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 live-dot"></span>
+            <span data-i18n="heroCtaAarti">Watch Live Aarti</span>
+          </a>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto text-left">
+          <div class="bg-black/45 backdrop-blur-sm border border-white/20 rounded-xl p-3.5">
+            <div class="text-[11px] uppercase tracking-wider text-gold-light font-semibold" data-i18n="stripMorning">Morning Darshan</div>
+            <div class="text-sm sm:text-base font-bold text-white mt-0.5">7:00 AM – 2:00 PM</div>
+          </div>
+          <div class="bg-black/45 backdrop-blur-sm border border-white/20 rounded-xl p-3.5">
+            <div class="text-[11px] uppercase tracking-wider text-gold-light font-semibold" data-i18n="stripEvening">Evening Darshan</div>
+            <div class="text-sm sm:text-base font-bold text-white mt-0.5">3:00 PM – 8:30 PM</div>
+          </div>
+          <div class="bg-black/45 backdrop-blur-sm border border-white/20 rounded-xl p-3.5">
+            <div class="text-[11px] uppercase tracking-wider text-gold-light font-semibold" data-i18n="stripHelpline">Temple Helpline</div>
+            <div class="text-sm sm:text-base font-bold text-white mt-0.5">9434690235</div>
+          </div>
+        </div>
+
+        <div id="hero-dots" class="mt-8 flex items-center justify-center gap-2.5" aria-label="Slideshow Pagination">
+          <button type="button" data-slide="0" aria-label="Slide 1" class="hero-dot w-8 h-2.5 rounded-full bg-gold-light transition-all duration-300"></button>
+          <button type="button" data-slide="1" aria-label="Slide 2" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300"></button>
+          <button type="button" data-slide="2" aria-label="Slide 3" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300"></button>
+          <button type="button" data-slide="3" aria-label="Slide 4" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HISTORY, HOW TO REACH & GALLERY -->
+    <section id="history" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-saffron font-bold uppercase tracking-widest text-xs" data-i18n="historyEyebrow">Sacred Heritage</p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-maroon mt-1" data-i18n="historyTitle">History &amp; How to Reach</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-maroon via-gold to-saffron mx-auto mt-3 rounded-full"></div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 items-start">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-amber-200/80">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-11 h-11 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center text-xl">
+              <i class="fa-solid fa-gopuram"></i>
+            </div>
+            <h3 class="text-xl font-bold text-maroon" data-i18n="historySubTitle">A Revered Shakti Peetha</h3>
+          </div>
+          <div class="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+            <p data-i18n="historyP1">
+              Shri Shri Maa Bargabhima Temple, situated in the historic town of Tamluk (ancient Tamralipta) in Purba Medinipur, West Bengal, is revered as one of the 51 sacred Shakti Peethas.
+            </p>
+            <p data-i18n="historyP2">
+              The presiding deity, Maa Bargabhima, is worshipped as a fierce yet benevolent form of Goddess Kali. The temple reflects Kalinga rekha deul architecture preserving centuries of Tamralipta heritage.
+            </p>
+            <p data-i18n="historyP3">
+              Devotees gather year-round—especially during Kali Puja, Durga Puja, and Makar Sankranti—to offer prayers and receive blessed Bhog Prasad.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-amber-200/80">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-11 h-11 rounded-xl bg-saffron/10 text-saffron flex items-center justify-center text-xl">
+              <i class="fa-solid fa-route"></i>
+            </div>
+            <h3 class="text-xl font-bold text-maroon" data-i18n="reachTitle">How to Reach Tamluk</h3>
+          </div>
+          <ul class="space-y-4 text-sm sm:text-base text-stone-700">
+            <li class="flex items-start gap-3">
+              <span class="w-9 h-9 rounded-lg bg-amber-100 text-maroon flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-bus"></i></span>
+              <span data-i18n="reachRoad"><strong>By Road:</strong> Accessible via NH-16 turning south at Kolaghat / Nimtouri towards Tamluk, with buses from Kolkata and Haldia.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-9 h-9 rounded-lg bg-amber-100 text-maroon flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-train"></i></span>
+              <span data-i18n="reachRail"><strong>By Rail:</strong> Alight at Tamluk Junction on the Howrah–Haldia / Digha line; the temple is about 2 km away.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-9 h-9 rounded-lg bg-amber-100 text-maroon flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-plane"></i></span>
+              <span data-i18n="reachAir"><strong>By Air:</strong> Nearest airport is Kolkata (CCU), roughly 90 km away by road.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-14">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-xl sm:text-2xl font-bold text-maroon" data-i18n="galleryTitle">Temple Photo Gallery</h3>
+          <span class="text-xs text-stone-500 font-medium">Tamluk, West Bengal</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div class="group relative rounded-2xl overflow-hidden shadow border border-amber-200 bg-white aspect-[4/5]">
+            <img src="https://i.pinimg.com/736x/e1/c0/b2/e1c0b2db61acf6adee4682f1742003bd.jpg" alt="Main Sanctum" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-maroon-dark/90 to-transparent p-3 text-white text-xs font-semibold" data-i18n="gal1">Main Sanctum</div>
+          </div>
+          <div class="group relative rounded-2xl overflow-hidden shadow border border-amber-200 bg-white aspect-[4/5]">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmi5qYMq5UTfpwwuRWMxgzJYRCkfhuTyXh1WDaoMIHv9l2TtOn6DRDAb7d&s=10" alt="Temple Spire" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-maroon-dark/90 to-transparent p-3 text-white text-xs font-semibold" data-i18n="gal2">Kalinga Architecture</div>
+          </div>
+          <div class="group relative rounded-2xl overflow-hidden shadow border border-amber-200 bg-white aspect-[4/5]">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlAokCLb-ab3LnI7QvIUC_yfa-rhYPCEIPr6eeikBgGmAodkgKIKQW5P0g&s=10" alt="Evening Aarti" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-maroon-dark/90 to-transparent p-3 text-white text-xs font-semibold" data-i18n="gal3">Sandhya Aarti</div>
+          </div>
+          <div class="group relative rounded-2xl overflow-hidden shadow border border-amber-200 bg-white aspect-[4/5]">
+            <img src="https://scontent.frdp1-2.fna.fbcdn.net/v/t51.82787-15/958137391_18130333372905677_7972389190120617448_n.jpg?stp=dst-jpegr_tt6&cstp=mx1440x1080&ctp=s1440x1080&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=-jnnynAtPFAQ7kNvwFOtWIs&_nc_oc=Ado9a96dL_IX7fj6A2sWbNGtH_86-1kGLg43e3gzTHwQ8f4fsnSVrdIufz4XMW2NRkYlbZDRS5sz1ittbNcgJ_-Y&_nc_zt=23&se=-1&_nc_ht=scontent.frdp1-2.fna&_nc_gid=7aptOJi69VDwMQKz0eH08w&_nc_ss=7b3a8&oh=00_AQZwo8wRV7n4bPMKuVjLQA3DzZdSbwTsfR6Vl9LjpxU7BQ&oe=6B3C6ED0" alt="Deepotsav" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-maroon-dark/90 to-transparent p-3 text-white text-xs font-semibold" data-i18n="gal4">Deepotsav Lights</div>
+          </div>
+          <div class="group relative rounded-2xl overflow-hidden shadow border border-amber-200 bg-white aspect-[4/5] col-span-2 sm:col-span-1">
+            <img src="https://scontent.frdp4-2.fna.fbcdn.net/v/t39.30808-6/977105043_2387713215402552_5114490195453864162_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx2048x1536&ctp=s2048x1536&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Nk7BKM2X1UsQ7kNvwHN_Jvn&_nc_oc=AdqA8FQ-NKhZiu9DoUszG_yUMaRyIL3z_HvKcz6MYNDBbtWOWstzarQaSFI76K9nYnQXZ3qcsAZLchvA_njtEyLL&_nc_zt=23&_nc_ht=scontent.frdp4-2.fna&_nc_gid=2J4wr88sn4fyyqTCRpnHOA&_nc_ss=7b3a8&oh=00_AQaOaPcV9MCVsxokcHsbfJE_UDkqC48INmv0nVUEqMMTxg&oe=6B3C9BFB" alt="Courtyard Heritage" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-maroon-dark/90 to-transparent p-3 text-white text-xs font-semibold" data-i18n="gal5">Temple Courtyard</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   <!-- 3. LIVE AARTI -->
+    <section id="live-aarti" class="py-16 bg-gradient-to-b from-maroon-dark to-maroon text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-flex items-center gap-2 bg-red-600/90 text-white text-xs font-bold px-3.5 py-1 rounded-full mb-3">
+            <span class="w-2 h-2 rounded-full bg-white live-dot"></span>
+            <span data-i18n="aartiBadge">DAILY LIVE DARSHAN</span>
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-gold-pale" data-i18n="aartiTitle">Live Aarti &amp; Recorded Archive</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6 items-stretch">
+          <div class="lg:col-span-2 bg-black/40 border border-gold/35 rounded-2xl overflow-hidden shadow-xl flex flex-col">
+            <div class="relative aspect-video bg-stone-950">
+              <iframe
+                id="live-aarti-iframe"
+                class="w-full h-full border-0"
+                src="https://www.youtube-nocookie.com/embed/8uv8O7WaBm4?rel=0"
+                title="Maa Bargabhima Live Sandhya Aarti"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <div class="p-4 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm bg-black/30">
+              <span class="flex items-center gap-2 text-gold-light font-semibold">
+                <i class="fa-solid fa-video"></i>
+                <span data-i18n="aartiLiveLabel">Maa Bargabhima Live Sandhya Aarti</span>
+              </span>
+              <div class="flex items-center gap-3">
+                <span class="text-amber-100/80" data-i18n="aartiSchedule">Daily Broadcast: 6:30 PM – 7:30 PM IST</span>
+                <a
+                  href="https://www.youtube.com/watch?v=8uv8O7WaBm4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-gold-light hover:underline font-semibold"
+                >
+                  YouTube <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-sm border border-gold/30 rounded-2xl p-6 flex flex-col justify-between shadow-xl">
+            <div>
+              <div class="inline-flex items-center gap-1.5 bg-gold/20 text-gold-light text-xs font-semibold px-3 py-1 rounded-full mb-4">
+                <i class="fa-regular fa-calendar-check"></i>
+                <span data-i18n="recordedDate">Recorded: 25 December 2026</span>
+              </div>
+              <h3 class="text-lg font-bold text-white" data-i18n="recordedTitle">Sandhya Aarti &amp; Deepotsav Special</h3>
+              <p class="text-sm text-amber-100/85 mt-2 leading-relaxed">
+                Archived Sandhya Aarti and evening Deepotsav ceremony held at the main sanctum on 25 December 2026.
+              </p>
+              <div class="mt-4 rounded-xl overflow-hidden aspect-video border border-white/20">
+               <iframe
+                  id="recorded-aarti-iframe"
+                  class="w-full h-full border-0"
+                  src="https://www.youtube-nocookie.com/embed/zqFR4nZsRVk?rel=0"
+                  title="Recorded Sandhya Aarti — Maa Bargabhima Temple"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe></div>
+            </div>
+            <a
+              href="https://www.youtube.com/live/zqFR4nZsRVk?si=sshJeRX4HhOiyOrE"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 w-full bg-gold hover:bg-gold-light text-maroon-dark font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-circle-play"></i>
+              <span data-i18n="watchRecordedBtn">Watch Recorded Aarti</span>
+          </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BHOG PRASAD (₹20) & NORMAL PUJA (₹10) -->
+    <section id="bhog-booking" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="text-saffron font-bold uppercase tracking-widest text-xs" data-i18n="bookingEyebrow">Online Seva &amp; Coupons</p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-maroon mt-1" data-i18n="bookingSectionTitle">Book Bhog Prasad &amp; Normal Puja</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-maroon via-gold to-saffron mx-auto mt-3 rounded-full"></div>
+      </div>
+
+      <div class="max-w-3xl mx-auto mb-8 bg-amber-100/80 border border-amber-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-maroon-dark">
+          <strong class="flex items-center gap-1.5"><i class="fa-solid fa-clock-rotate-left text-saffron"></i> Demo Time Simulator (Test 8:00 PM Cutoff)</strong>
+          <span id="sim-status-text" class="text-stone-700">Current Mode: Real System Clock</span>
+        </div>
+        <button type="button" id="toggle-sim-btn" class="bg-maroon hover:bg-maroon-dark text-gold-pale text-xs font-bold px-4 py-2 rounded-xl transition">
+          Simulate 8:15 PM (Close Tomorrow)
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 items-start">
+        <!-- BHOG PRASAD -->
+        <div class="bg-white rounded-2xl shadow-lg border-2 border-saffron/30 overflow-hidden">
+          <div class="bg-gradient-to-r from-maroon to-saffron text-white p-5 flex items-center justify-between">
+            <div>
+              <h3 class="text-xl font-bold" data-i18n="bhogTitle">Online Bhog Prasad Booking</h3>
+              <p class="text-xs text-amber-100 mt-0.5">Closes automatically at 8:00 PM the previous day</p>
+            </div>
+            <div class="bg-gold text-maroon-dark font-extrabold text-lg px-3.5 py-1.5 rounded-xl shadow">₹20</div>
+          </div>
+
+          <form id="bhog-form" class="p-6 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-stone-700 mb-2">Receiving Option</label>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="cursor-pointer border-2 border-amber-200 rounded-xl p-3 flex items-center gap-2.5 has-[:checked]:border-saffron has-[:checked]:bg-amber-50">
+                  <input type="radio" name="bhogMode" value="Takeaway" checked class="accent-saffron w-4 h-4" />
+                  <span class="text-sm font-semibold text-stone-800">Takeaway</span>
+                </label>
+                <label class="cursor-pointer border-2 border-amber-200 rounded-xl p-3 flex items-center gap-2.5 has-[:checked]:border-saffron has-[:checked]:bg-amber-50">
+                  <input type="radio" name="bhogMode" value="Dine-in" class="accent-saffron w-4 h-4" />
+                  <span class="text-sm font-semibold text-stone-800">Dine-in (Temple)</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="bhog-name" class="block text-sm font-semibold text-stone-700 mb-1">Devotee's Name *</label>
+              <input id="bhog-name" type="text" required placeholder="Enter full name" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-saffron outline-none" />
+            </div>
+
+            <div>
+              <label for="bhog-mobile" class="block text-sm font-semibold text-stone-700 mb-1">Mobile Number *</label>
+              <input id="bhog-mobile" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-saffron outline-none" />
+            </div>
+
+            <div>
+              <label for="bhog-date" class="block text-sm font-semibold text-stone-700 mb-1">Date of Collection *</label>
+              <select id="bhog-date" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-saffron outline-none"></select>
+              <p id="bhog-date-warning" class="text-xs text-red-600 font-semibold mt-1.5 hidden"></p>
+            </div>
+
+            <button type="submit" id="bhog-submit-btn" class="w-full bg-saffron hover:bg-orange-600 text-white font-bold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-lock"></i>
+              <span>Pay ₹20 &amp; Book Bhog Coupon</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- NORMAL PUJA -->
+        <div id="puja-booking" class="bg-white rounded-2xl shadow-lg border-2 border-gold/40 overflow-hidden">
+          <div class="bg-gradient-to-r from-maroon-dark to-maroon text-white p-5 flex items-center justify-between">
+            <div>
+              <h3 class="text-xl font-bold" data-i18n="pujaTitle">Normal Puja Booking</h3>
+              <p class="text-xs text-amber-100 mt-0.5">Optional home Prasad delivery (+ ₹60 separate charge)</p>
+            </div>
+            <div class="bg-gold text-maroon-dark font-extrabold text-lg px-3.5 py-1.5 rounded-xl shadow">₹10</div>
+          </div>
+
+          <form id="puja-form" class="p-6 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="puja-name" class="block text-sm font-semibold text-stone-700 mb-1">Devotee's Name *</label>
+                <input id="puja-name" type="text" required placeholder="Enter full name" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-maroon outline-none" />
+              </div>
+              <div>
+                <label for="puja-gotra" class="block text-sm font-semibold text-stone-700 mb-1">Gotra *</label>
+                <input id="puja-gotra" type="text" required placeholder="e.g., Kashyap, Sandilya" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-maroon outline-none" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="puja-mobile" class="block text-sm font-semibold text-stone-700 mb-1">Mobile Number *</label>
+                <input id="puja-mobile" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-maroon outline-none" />
+              </div>
+              <div>
+                <label for="puja-date" class="block text-sm font-semibold text-stone-700 mb-1">Puja Date *</label>
+                <input id="puja-date" type="date" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-maroon outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label for="puja-offering" class="block text-sm font-semibold text-stone-700 mb-1">Offering Amount (Dakshina, ₹) *</label>
+              <input id="puja-offering" type="number" min="0" value="101" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-maroon outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-stone-700 mb-2">Puja Mode</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="cursor-pointer border-2 border-amber-200 rounded-xl p-3 flex items-center gap-2.5 has-[:checked]:border-maroon has-[:checked]:bg-amber-50">
+                  <input type="radio" name="pujaMode" value="Puja Only" checked class="accent-maroon w-4 h-4" />
+                  <span class="text-sm font-semibold text-stone-800">Puja Only (₹10 fee)</span>
+                </label>
+                <label class="cursor-pointer border-2 border-amber-200 rounded-xl p-3 flex items-center gap-2.5 has-[:checked]:border-maroon has-[:checked]:bg-amber-50">
+                  <input type="radio" name="pujaMode" value="Puja with Prasad Delivery" class="accent-maroon w-4 h-4" />
+                  <span class="text-sm font-semibold text-stone-800">With Delivery (+₹60)</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="puja-address-wrap" class="hidden">
+              <label for="puja-address" class="block text-sm font-semibold text-stone-700 mb-1">Complete Delivery Address *</label>
+              <textarea id="puja-address" rows="2" placeholder="House no., street, PO, PS, PIN code" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-maroon outline-none"></textarea>
+            </div>
+
+            <button type="submit" id="puja-submit-btn" class="w-full bg-maroon hover:bg-maroon-dark text-gold-pale font-bold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-lock"></i>
+              <span id="puja-pay-label">Pay ₹111 (₹10 Fee + ₹101 Offering)</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DONATIONS -->
+    <section id="donations" class="py-16 bg-amber-50/90 border-y border-amber-200/80">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8">
+          <p class="text-saffron font-bold uppercase tracking-widest text-xs" data-i18n="donateEyebrow">Temple Seva</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-maroon mt-1" data-i18n="donateTitle">Donate to Maa Bargabhima Temple</h2>
+          <p class="text-sm sm:text-base text-stone-600 mt-2">
+            For offline/institutional donations, call <a href="tel:9434690235" class="font-bold text-maroon underline">9434690235</a>, or donate online below.
+          </p>
+        </div>
+
+        <form id="donation-form" class="bg-white rounded-2xl p-6 sm:p-8 shadow-lg border border-gold/40 space-y-5">
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" data-amt="101" class="amt-chip px-4 py-2 rounded-xl border border-amber-300 bg-amber-50 text-maroon font-bold text-sm hover:bg-amber-100">₹101</button>
+            <button type="button" data-amt="501" class="amt-chip px-4 py-2 rounded-xl border border-amber-300 bg-amber-50 text-maroon font-bold text-sm hover:bg-amber-100">₹501</button>
+            <button type="button" data-amt="1100" class="amt-chip px-4 py-2 rounded-xl border border-amber-300 bg-amber-50 text-maroon font-bold text-sm hover:bg-amber-100">₹1,100</button>
+            <button type="button" data-amt="5100" class="amt-chip px-4 py-2 rounded-xl border border-amber-300 bg-amber-50 text-maroon font-bold text-sm hover:bg-amber-100">₹5,100</button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="don-name" class="block text-sm font-semibold text-stone-700 mb-1">Full Name *</label>
+              <input id="don-name" type="text" required placeholder="Devotee name" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-saffron" />
+            </div>
+            <div>
+              <label for="don-mobile" class="block text-sm font-semibold text-stone-700 mb-1">Mobile Number *</label>
+              <input id="don-mobile" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-saffron" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="don-amount" class="block text-sm font-semibold text-stone-700 mb-1">Donation Amount (₹) *</label>
+              <input id="don-amount" type="number" min="1" value="501" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-saffron" />
+            </div>
+            <div>
+              <label for="don-address" class="block text-sm font-semibold text-stone-700 mb-1">Address *</label>
+              <input id="don-address" type="text" required placeholder="City / District / PIN" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-saffron" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-gradient-to-r from-saffron to-maroon text-white font-extrabold py-3.5 rounded-xl shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2 text-base">
+            <i class="fa-solid fa-heart"></i>
+            <span id="don-btn-label">Proceed to Mandir Payment Gateway (₹501)</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. GOOGLE MAPS & CONTACT -->
+    <section id="contact-map" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+        <div class="bg-white rounded-2xl p-6 shadow border border-amber-200 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold text-maroon mb-3" data-i18n="navMap">Temple Location</h3>
+            <p class="text-sm text-stone-700">Bargabhima Mandir Rd, Tamluk, Purba Medinipur, West Bengal 721636</p>
+            <p class="text-sm text-stone-700 mt-3"><strong>Helpline:</strong> <a href="tel:9434690235" class="text-saffron font-bold">9434690235</a></p>
+            <p class="text-sm text-stone-700 mt-2"><strong>Report Email Target:</strong> arindam1984@gmail.com</p>
+          </div>
+          <div class="mt-6 text-xs text-stone-500">Coordinates: 22.2994° N, 87.9213° E</div>
+        </div>
+        <div class="lg:col-span-2 rounded-2xl overflow-hidden shadow border border-amber-200 min-h-[300px]">
+          <iframe
+            title="Bargabhima Temple Tamluk Map"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=87.9113%2C22.2914%2C87.9313%2C22.3074&amp;layer=mapnik&amp;marker=22.2994%2C87.9213"
+            class="w-full h-full min-h-[300px] border-0"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RICH FOOTER WITH QUICK LINKS, SEVA LINKS, TIMINGS, CONTACT, SOCIALS & BHOG AVAILABILITY -->
+  <footer class="bg-maroon-dark text-amber-100 pt-14 pb-8 px-4 sm:px-6 lg:px-8 border-t-4 border-gold">
+    <div class="max-w-7xl mx-auto space-y-10">
+
+      <!-- Important Bhog Prasad Availability Banner -->
+      <div class="bg-black/35 border border-gold/40 rounded-2xl p-5 text-sm shadow-inner">
+        <div class="font-bold text-gold-light flex items-center gap-2 mb-1">
+          <i class="fa-solid fa-circle-info"></i>
+          <span data-i18n="availTitle">Bhog Prasad Availability Notice</span>
+        </div>
+        <p class="text-amber-50/90 leading-relaxed" data-i18n="availText">
+          Bhog Prasad coupons (₹20) are subject to temple committee schedules and may be unavailable on major festival sanitizing/closure days, eclipses, or special committee announcements. Normal Puja booking fee is ₹10.
+        </p>
+      </div>
+
+      <!-- 5-Column Footer Grid on Desktop -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 text-sm">
+
+        <!-- Column 1: Temple About & Socials -->
+        <div class="lg:col-span-1 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-saffron to-gold text-maroon-dark flex items-center justify-center shadow shrink-0">
+              <i class="fa-solid fa-om text-lg"></i>
+            </div>
+            <div class="leading-tight">
+              <div class="font-bold text-gold-pale text-base" data-i18n="brandName">Maa Bargabhima Temple</div>
+              <div class="text-xs text-amber-200/80" data-i18n="brandLocation">Tamluk, West Bengal</div>
+            </div>
+          </div>
+          <p class="text-xs text-amber-100/80 leading-relaxed" data-i18n="footerAbout">
+            One of the 51 sacred Shakti Peethas located in historic Tamralipta (Tamluk). Dedicated to serving devotees with online Darshan, Bhog Prasad, and Puja Seva.
+          </p>
+          <div class="flex items-center gap-2.5 pt-1">
+            <a href="#live-aarti" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white/10 hover:bg-saffron text-gold-light hover:text-white flex items-center justify-center transition">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="#home" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 hover:bg-saffron text-gold-light hover:text-white flex items-center justify-center transition">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="https://wa.me/919434690235" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-white/10 hover:bg-emerald-600 text-gold-light hover:text-white flex items-center justify-center transition">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="tel:9434690235" aria-label="Call" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold text-gold-light hover:text-maroon-dark flex items-center justify-center transition">
+              <i class="fa-solid fa-phone"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h4 class="font-bold text-gold-light uppercase tracking-wider text-xs mb-4 border-b border-gold/25 pb-2" data-i18n="footerQuickLinks">Quick Links</h4>
+          <ul class="space-y-2.5 text-amber-100/85">
+            <li><a href="#home" class="hover:text-gold-light transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-gold"></i> <span data-i18n="footerHome">Home</span></a></li>
+            <li><a href="#history" class="hover:text-gold-light transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-gold"></i> <span data-i18n="navHistory">History</span></a></li>
+            <li><a href="#history" class="hover:text-gold-light transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-gold"></i> <span data-i18n="galleryTitle">Photo Gallery</span></a></li>
+            <li><a href="#live-aarti" class="hover:text-gold-light transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-gold"></i> <span data-i18n="navAarti">Live Aarti</span></a></li>
+            <li><a href="#contact-map" class="hover:text-gold-light transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-gold"></i> <span data-i18n="navMap">Location</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Online Seva & Booking -->
+        <div>
+          <h4 class="font-bold text-gold-light uppercase tracking-wider text-xs mb-4 border-b border-gold/25 pb-2" data-i18n="footerSevaTitle">Online Seva</h4>
+          <ul class="space-y-2.5 text-amber-100/85">
+            <li><a href="#bhog-booking" class="hover:text-gold-light transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-gold"></i> <span data-i18n="navBhog">Bhog Prasad</span> (₹20)</a></li>
+            <li><a href="#puja-booking" class="hover:text-gold-light transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-gold"></i> <span data-i18n="navPuja">Normal Puja</span> (₹10)</a></li>
+            <li><a href="#puja-booking" class="hover:text-gold-light transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-gold"></i> <span data-i18n="footerDelivery">Prasad Delivery</span> (+₹60)</a></li>
+            <li><a href="#donations" class="hover:text-gold-light transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-gold"></i> <span data-i18n="navDonate">Donate</span></a></li>
+            <li><button type="button" id="open-admin-footer-link" class="hover:text-gold-light transition flex items-center gap-2 text-left"><i class="fa-solid fa-chevron-right text-[10px] text-gold"></i> <span data-i18n="footerReports">8 PM Reports</span></button></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Temple Timings & Charges -->
+        <div>
+          <h4 class="font-bold text-gold-light uppercase tracking-wider text-xs mb-4 border-b border-gold/25 pb-2" data-i18n="footerTimingsTitle">Darshan &amp; Charges</h4>
+          <ul class="space-y-2.5 text-amber-100/85 text-xs sm:text-sm">
+            <li class="flex items-start gap-2">
+              <i class="fa-regular fa-sun text-gold-light mt-1"></i>
+              <span><strong>Morning:</strong> 7:00 AM – 2:00 PM</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-regular fa-moon text-gold-light mt-1"></i>
+              <span><strong>Evening:</strong> 3:00 PM – 8:30 PM</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-video text-gold-light mt-1"></i>
+              <span><strong>Aarti:</strong> 6:30 PM – 7:30 PM</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-clock text-gold-light mt-1"></i>
+              <span><strong>Bhog Cutoff:</strong> 8:00 PM prev. day</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 5: Contact & Admin -->
+        <div>
+          <h4 class="font-bold text-gold-light uppercase tracking-wider text-xs mb-4 border-b border-gold/25 pb-2" data-i18n="footerContactTitle">Contact &amp; Address</h4>
+          <ul class="space-y-3 text-amber-100/85 text-xs sm:text-sm">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-location-dot text-gold-light mt-1"></i>
+              <span>Bargabhima Mandir Rd, Tamluk, WB 721636</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-phone text-gold-light"></i>
+              <a href="tel:9434690235" class="hover:text-gold-light font-semibold">9434690235</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-envelope text-gold-light"></i>
+              <a href="mailto:arindam1984@gmail.com" class="hover:text-gold-light break-all">arindam1984@gmail.com</a>
+            </li>
+          </ul>
+          <button type="button" id="open-admin-footer" class="mt-4 inline-flex items-center gap-2 bg-gold/20 hover:bg-gold/35 text-gold-pale px-3.5 py-2 rounded-xl text-xs font-bold border border-gold/40 transition">
+            <i class="fa-solid fa-user-shield"></i>
+            <span data-i18n="footerAdminBtn">Open Admin Dashboard</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Policy Links -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-amber-200/80 border-t border-white/15 pt-6">
+        <div>© 2027 Shri Shri Maa Bargabhima Temple, Tamluk. All rights reserved.</div>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="#contact-map" class="hover:text-gold-light transition" data-i18n="navMap">Location</a>
+          <span>•</span>
+          <a href="#donations" class="hover:text-gold-light transition" data-i18n="navDonate">Donate</a>
+          <span>•</span>
+          <a href="#bhog-booking" class="hover:text-gold-light transition" data-i18n="navBhog">Bhog Prasad</a>
+          <span>•</span>
+          <a href="#home" class="hover:text-gold-light transition inline-flex items-center gap-1"><i class="fa-solid fa-arrow-up"></i> <span data-i18n="footerTop">Back to Top</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INFO / RECEIPT MODAL -->
+  <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gold/40 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="info-modal-title" class="text-lg font-bold text-maroon">Notice</h3>
+        <button type="button" id="close-info-modal" class="text-stone-500 hover:text-stone-800"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div id="info-modal-body" class="text-sm text-stone-700 space-y-2"></div>
+      <button type="button" id="ok-info-modal" class="w-full bg-maroon text-gold-pale font-bold py-2.5 rounded-xl">OK</button>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN & DASHBOARD MODAL -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-cream rounded-2xl max-w-5xl w-full shadow-2xl border border-gold/50 overflow-hidden my-auto">
+      <div class="bg-maroon-dark text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-user-shield text-gold-light"></i>
+          <h3 class="font-bold text-base sm:text-lg" data-i18n="adminTitle">Temple Admin Dashboard</h3>
+        </div>
+        <button type="button" id="close-admin-modal" class="text-amber-200 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+
+      <!-- Login View -->
+      <div id="admin-login-view" class="p-6 sm:p-10 max-w-md mx-auto space-y-4">
+        <p class="text-sm text-stone-600">Demo credentials: <strong>admin</strong> / <strong>temple123</strong></p>
+        <input id="admin-user" type="text" placeholder="Username" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm bg-white" />
+        <input id="admin-pass" type="password" placeholder="Password" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm bg-white" />
+        <p id="admin-login-err" class="text-xs text-red-600 font-semibold hidden">Invalid credentials.</p>
+        <button type="button" id="admin-login-btn" class="w-full bg-maroon text-gold-pale font-bold py-3 rounded-xl">Sign In</button>
+      </div>
+
+      <!-- Dashboard View -->
+      <div id="admin-dashboard-view" class="hidden p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-xl border border-amber-200">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">
+              <i class="fa-solid fa-database"></i> Local/Store Active
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-amber-100 text-maroon text-xs font-bold px-3 py-1 rounded-full">
+              <i class="fa-solid fa-envelope"></i> Report Target: arindam1984@gmail.com
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <input id="report-date" type="date" class="rounded-lg border border-stone-300 px-3 py-1.5 text-xs bg-white" />
+            <button type="button" id="export-csv-btn" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Export CSV</button>
+            <button type="button" id="email-report-btn" class="bg-saffron hover:bg-orange-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Compose Email (8 PM)</button>
+            <button type="button" onclick="window.print()" class="bg-maroon hover:bg-maroon-dark text-gold-pale text-xs font-bold px-3 py-1.5 rounded-lg">Print / PDF</button>
+          </div>
+        </div>
+
+        <div id="admin-print-area" class="space-y-4">
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-white p-4 rounded-xl border border-amber-200">
+              <div class="text-xs text-stone-500">Bhog Prasad</div>
+              <div id="kpi-bhog" class="text-2xl font-extrabold text-maroon">0</div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-amber-200">
+              <div class="text-xs text-stone-500">Normal Puja</div>
+              <div id="kpi-puja" class="text-2xl font-extrabold text-maroon">0</div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-amber-200">
+              <div class="text-xs text-stone-500">Donations (₹)</div>
+              <div id="kpi-don" class="text-2xl font-extrabold text-saffron">₹0</div>
+            </div>
+          </div>
+
+          <div class="flex gap-2 no-print">
+            <button type="button" data-tab="bhog" class="admin-tab px-4 py-2 rounded-lg text-xs font-bold bg-maroon text-gold-pale">Bhog Prasad</button>
+            <button type="button" data-tab="puja" class="admin-tab px-4 py-2 rounded-lg text-xs font-bold bg-white text-stone-700 border border-stone-200">Normal Puja</button>
+            <button type="button" data-tab="donations" class="admin-tab px-4 py-2 rounded-lg text-xs font-bold bg-white text-stone-700 border border-stone-200">Donations</button>
+          </div>
+
+          <div class="bg-white rounded-xl border border-amber-200 overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead id="admin-thead" class="bg-amber-50 text-maroon border-b border-amber-200"></thead>
+              <tbody id="admin-tbody" class="divide-y divide-stone-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ <script>
+    const API_BASE = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost'
+    ? 'http://127.0.0.1:8000'
+    : window.location.origin;
+    const ADMIN_EMAIL = 'arindam1984@gmail.com';
+    const TOKEN_KEY = 'bargabhima_admin_token_v1';
+
+    const I18N = {
+      en: {
+        darshanTiming: 'Darshan: 7:00 AM – 2:00 PM & 3:00 PM – 8:30 PM (Free Walk-in)',
+        contactLabel: 'Contact: 9434690235',
+        navAdmin: 'Admin',
+        brandName: 'Maa Bargabhima Temple',
+        brandLocation: 'Tamluk, West Bengal',
+        navHistory: 'History',
+        navAarti: 'Live Aarti',
+        navBhog: 'Bhog Prasad',
+        navPuja: 'Normal Puja',
+        navDonate: 'Donate',
+        navMap: 'Location',
+        heroBadge: '51 Sacred Shakti Peethas • Ancient Tamralipta',
+        heroTitle: 'Shri Shri Maa Bargabhima Temple',
+        heroSubtitle: 'Seek the divine blessings of Goddess Bargabhima in historic Tamluk, Purba Medinipur, West Bengal. Book Bhog Prasad, Normal Puja, Watch Live Aarti, and offer Seva online.',
+        heroCtaBhog: 'Book Bhog Prasad (₹20)',
+        heroCtaPuja: 'Book Normal Puja (₹10)',
+        heroCtaAarti: 'Watch Live Aarti',
+        stripMorning: 'Morning Darshan',
+        stripEvening: 'Evening Darshan',
+        stripHelpline: 'Temple Helpline',
+        historyEyebrow: 'Sacred Heritage',
+        historyTitle: 'History & How to Reach',
+        historySubTitle: 'A Revered Shakti Peetha',
+        historyP1: 'Shri Shri Maa Bargabhima Temple, situated in the historic town of Tamluk (ancient Tamralipta) in Purba Medinipur, West Bengal, is revered as one of the 51 sacred Shakti Peethas.',
+        historyP2: 'The presiding deity, Maa Bargabhima, is worshipped as a fierce yet benevolent form of Goddess Kali. The temple reflects Kalinga rekha deul architecture preserving centuries of Tamralipta heritage.',
+        historyP3: 'Devotees gather year-round—especially during Kali Puja, Durga Puja, and Makar Sankranti—to offer prayers and receive blessed Bhog Prasad.',
+        reachTitle: 'How to Reach Tamluk',
+        reachRoad: 'By Road: Accessible via NH-16 turning south at Kolaghat / Nimtouri towards Tamluk, with buses from Kolkata and Haldia.',
+        reachRail: 'By Rail: Alight at Tamluk Junction on the Howrah–Haldia / Digha line; the temple is about 2 km away.',
+        reachAir: 'By Air: Nearest airport is Kolkata (CCU), roughly 90 km away by road.',
+        galleryTitle: 'Photo Gallery',
+        gal1: 'Main Sanctum',
+        gal2: 'Kalinga Architecture',
+        gal3: 'Sandhya Aarti',
+        gal4: 'Deepotsav Lights',
+        gal5: 'Temple Courtyard',
+        aartiBadge: 'DAILY LIVE DARSHAN',
+        aartiTitle: 'Live Aarti & Recorded Archive',
+        aartiLiveLabel: 'Maa Bargabhima Live Sandhya Aarti',
+        aartiSchedule: 'Daily Broadcast: 6:30 PM – 7:30 PM IST',
+        recordedDate: 'Recorded: 25 December 2026',
+        recordedTitle: 'Sandhya Aarti & Deepotsav Special',
+        watchRecordedBtn: 'Watch Recorded Aarti',
+        bookingEyebrow: 'Online Seva & Coupons',
+        bookingSectionTitle: 'Book Bhog Prasad & Normal Puja',
+        bhogTitle: 'Online Bhog Prasad Booking',
+        pujaTitle: 'Normal Puja Booking',
+        donateEyebrow: 'Temple Seva',
+        donateTitle: 'Donate to Maa Bargabhima Temple',
+        availTitle: 'Bhog Prasad Availability Notice',
+        availText: 'Bhog Prasad coupons (₹20) are subject to temple committee schedules and may be unavailable on major festival sanitizing/closure days, eclipses, or special committee announcements. Normal Puja booking fee is ₹10.',
+        footerAbout: 'One of the 51 sacred Shakti Peethas located in historic Tamralipta (Tamluk). Dedicated to serving devotees with online Darshan, Bhog Prasad, and Puja Seva.',
+        footerQuickLinks: 'Quick Links',
+        footerHome: 'Home',
+        footerSevaTitle: 'Online Seva',
+        footerDelivery: 'Prasad Delivery',
+        footerReports: '8 PM Reports',
+        footerTimingsTitle: 'Darshan & Charges',
+        footerContactTitle: 'Contact & Address',
+        footerAdminBtn: 'Open Admin Dashboard',
+        footerTop: 'Back to Top',
+        adminTitle: 'Temple Admin Dashboard',
+      },
+      bn: {
+        darshanTiming: 'দর্শন: সকাল ৭:০০ – দুপুর ২:০০ ও বিকাল ৩:০০ – রাত ৮:৩০ (বিনামূল্যে)',
+        contactLabel: 'যোগাযোগ: ৯৪৩৪৬৯০২৩৫',
+        navAdmin: 'অ্যাডমিন',
+        brandName: 'মা বর্গভীমা মন্দির',
+        brandLocation: 'তমলুক, পশ্চিমবঙ্গ',
+        navHistory: 'ইতিহাস',
+        navAarti: 'লাইভ আরতি',
+        navBhog: 'ভোগ প্রসাদ',
+        navPuja: 'সাধারণ পূজা',
+        navDonate: 'দান',
+        navMap: 'ঠিকানা',
+        heroBadge: '৫১ শক্তিপীঠ • প্রাচীন তাম্রলিপ্ত',
+        heroTitle: 'শ্রী শ্রী মা বর্গভীমা মন্দির',
+        heroSubtitle: 'পূর্ব মেদিনীপুরের ঐতিহাসিক তমলুকে মা বর্গভীমার আশীর্বাদ গ্রহণ করুন। অনলাইনে ভোগ প্রসাদ, সাধারণ পূজা বুক করুন ও লাইভ আরতি দেখুন।',
+        heroCtaBhog: 'ভোগ প্রসাদ বুকিং (₹২০)',
+        heroCtaPuja: 'সাধারণ পূজা বুকিং (₹১০)',
+        heroCtaAarti: 'লাইভ আরতি দেখুন',
+        stripMorning: 'সকালের দর্শন',
+        stripEvening: 'সন্ধ্যার দর্শন',
+        stripHelpline: 'মন্দির হেল্পলাইন',
+        historyEyebrow: 'পবিত্র ঐতিহ্য',
+        historyTitle: 'ইতিহাস ও যাতায়াত',
+        historySubTitle: 'জাগ্রত শক্তিপীঠ',
+        historyP1: 'পূর্ব মেদিনীপুরের তমলুকে (প্রাচীন তাম্রলিপ্ত) অবস্থিত শ্রী শ্রী মা বর্গভীমা মন্দির ৫১ সতীপীঠের অন্যতম।',
+        historyP2: 'অধিষ্ঠাত্রী দেবী মা বর্গভীমা কালী রূপে পূজিতা। কলিঙ্গ স্থাপত্যশৈলীতে নির্মিত এই মন্দির শতাব্দীপ্রচীন ঐতিহ্য বহন করে।',
+        historyP3: 'কালীপূজা, দুর্গাপূজা ও মকর সংক্রান্তিতে বহু ভক্ত এখানে সমবেত হন এবং ভোগ প্রসাদ গ্রহণ করেন।',
+        reachTitle: 'তমলুকে কীভাবে যাবেন',
+        reachRoad: 'সড়কপথে: NH-16 হয়ে কোলাঘাট/নিমতৌড়ি মোড় থেকে তমলুক; কলকাতা ও হলদিয়া থেকে নিয়মিত বাস চলে।',
+        reachRail: 'রেলপথে: হাওড়া–হলদিয়া/দীঘা লাইনে তমলুক জংশন নেমে মন্দিরের দূরত্ব প্রায় ২ কিমি।',
+        reachAir: 'বিমানপথে: নিকটতম বিমানবন্দর কলকাতা (CCU), সড়কপথে প্রায় ৯০ কিমি।',
+        galleryTitle: 'আলোকচিত্র',
+        gal1: 'মূল গর্ভগৃহ',
+        gal2: 'কলিঙ্গ স্থাপত্য',
+        gal3: 'সন্ধ্যা আরতি',
+        gal4: 'দীপোৎসব',
+        gal5: 'মন্দির প্রাঙ্গণ',
+        aartiBadge: 'দৈনিক লাইভ দর্শন',
+        aartiTitle: 'লাইভ আরতি ও সংরক্ষিত ভিডিও',
+        aartiLiveLabel: 'মা বর্গভীমা লাইভ সন্ধ্যা আরতি',
+        aartiSchedule: 'দৈনিক সম্প্রচার: সন্ধ্যা ৬:৩০ – ৭:৩০',
+        recordedDate: 'রেকর্ডকৃত: ২৫ ডিসেম্বর ২০২৬',
+        recordedTitle: 'সন্ধ্যা আরতি ও দীপোৎসব বিশেষ',
+        watchRecordedBtn: 'রেকর্ডকৃত আরতি দেখুন',
+        bookingEyebrow: 'অনলাইন সেবা ও কুপন',
+        bookingSectionTitle: 'ভোগ প্রসাদ ও সাধারণ পূজা বুকিং',
+        bhogTitle: 'অনলাইন ভোগ প্রসাদ বুকিং',
+        pujaTitle: 'সাধারণ পূজা বুকিং',
+        donateEyebrow: 'মন্দির সেবা',
+        donateTitle: 'মা বর্গভীমা মন্দিরে দান করুন',
+        availTitle: 'ভোগ প্রসাদ প্রাপ্যতা বিজ্ঞপ্তি',
+        availText: 'কমিটির নির্ধারিত সময়সূচি অনুযায়ী ভোগ প্রসাদ (₹২০) প্রদান করা হয়; বিশেষ উৎসব বা বন্ধের দিনে উপলব্ধ নাও থাকতে পারে। সাধারণ পূজার বুকিং ফি ₹১০।',
+        footerAbout: 'ঐতিহাসিক তাম্রলিপ্তে (তমলুক) অবস্থিত ৫১ শক্তিপীঠের অন্যতম। অনলাইনে দর্শন, ভোগ প্রসাদ ও পূজা সেবায় নিবেদিত।',
+        footerQuickLinks: 'দ্রুত লিঙ্ক',
+        footerHome: 'হোম',
+        footerSevaTitle: 'অনলাইন সেবা',
+        footerDelivery: 'প্রসাদ ডেলিভারি',
+        footerReports: 'রাত ৮টার রিপোর্ট',
+        footerTimingsTitle: 'দর্শন ও সময়সূচি',
+        footerContactTitle: 'যোগাযোগ ও ঠিকানা',
+        footerAdminBtn: 'অ্যাডমিন ড্যাশবোর্ড খুলুন',
+        footerTop: 'উপরে যান',
+        adminTitle: 'মন্দির অ্যাডমিন ড্যাশবোর্ড',
+      },
+    };
+
+    function applyLanguage(lang) {
+      const safeLang = I18N[lang] ? lang : 'en';
+      document.documentElement.lang = safeLang;
+      localStorage.setItem('bargabhima_lang', safeLang);
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[safeLang][key]) el.textContent = I18N[safeLang][key];
+      });
+
+      document.querySelectorAll('.lang-btn-en').forEach((btn) => {
+        btn.className = safeLang === 'en'
+          ? 'lang-btn lang-btn-en px-3 py-1 rounded-full text-xs font-bold transition bg-maroon text-gold-pale'
+          : 'lang-btn lang-btn-en px-3 py-1 rounded-full text-xs font-bold transition text-maroon hover:bg-amber-200/70';
+      });
+      document.querySelectorAll('.lang-btn-bn').forEach((btn) => {
+        btn.className = safeLang === 'bn'
+          ? 'lang-btn lang-btn-bn px-3 py-1 rounded-full text-xs font-bold transition bg-maroon text-gold-pale'
+          : 'lang-btn lang-btn-bn px-3 py-1 rounded-full text-xs font-bold transition text-maroon hover:bg-amber-200/70';
+      });
+    }
+
+    let slideIndex = 0;
+    const slides = Array.from(document.querySelectorAll('.hero-slide'));
+    const dots = Array.from(document.querySelectorAll('.hero-dot'));
+    function showSlide(i) {
+      if (!slides.length) return;
+      slideIndex = (i + slides.length) % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === slideIndex));
+      dots.forEach((d, idx) => {
+        d.className = idx === slideIndex
+          ? 'hero-dot w-8 h-2.5 rounded-full bg-gold-light transition-all duration-300'
+          : 'hero-dot w-2.5 h-2.5 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300';
+      });
+    }
+    setInterval(() => showSlide(slideIndex + 1), 5500);
+
+    let simulateCutoff = false;
+    function getEffectiveNow() {
+      const now = new Date();
+      if (!simulateCutoff) return now;
+      const sim = new Date(now);
+      sim.setHours(20, 15, 0, 0);
+      return sim;
+    }
+
+    function toIsoDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function isBhogClosedForDate(dateStr) {
+      const now = getEffectiveNow();
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const cutoff = new Date(y, m - 1, d - 1, 20, 0, 0, 0);
+      return now >= cutoff;
+    }
+
+    function populateBhogDates() {
+      const select = document.getElementById('bhog-date');
+      const current = select.value;
+      select.innerHTML = '';
+      const base = new Date();
+      for (let i = 0; i < 7; i++) {
+        const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+        const iso = toIsoDate(dt);
+        const closed = isBhogClosedForDate(iso);
+        const opt = document.createElement('option');
+        opt.value = iso;
+        opt.textContent = `${iso}${closed ? ' (Closed — Past 8:00 PM Cutoff)' : ' (Open)'}`;
+        opt.disabled = closed;
+        select.appendChild(opt);
+      }
+      if (current && !select.querySelector(`option[value="${current}"]`)?.disabled) {
+        select.value = current;
+      } else {
+        const firstOpen = Array.from(select.options).find((o) => !o.disabled);
+        if (firstOpen) select.value = firstOpen.value;
+      }
+      updateBhogWarning();
+    }
+
+    function updateBhogWarning() {
+      const select = document.getElementById('bhog-date');
+      const warn = document.getElementById('bhog-date-warning');
+      const btn = document.getElementById('bhog-submit-btn');
+      const allClosed = Array.from(select.options).every((o) => o.disabled);
+      if (allClosed) {
+        warn.textContent = 'All upcoming Bhog dates are closed for booking.';
+        warn.classList.remove('hidden');
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        warn.classList.add('hidden');
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    function getAdminToken() {
+      return sessionStorage.getItem(TOKEN_KEY) || '';
+    }
+
+    function setAdminToken(token) {
+      if (token) sessionStorage.setItem(TOKEN_KEY, token);
+      else sessionStorage.removeItem(TOKEN_KEY);
+    }
+
+   async function apiRequest(path, { method = 'GET', body = null, auth = false } = {}) {
+      const headers = { Accept: 'application/json' };
+      if (body !== null) headers['Content-Type'] = 'application/json';
+      if (auth) {
+        const token = getAdminToken();
+        if (!token) throw new Error('Admin session expired. Please sign in again.');
+        headers.Authorization = `Bearer ${token}`;
+      }
+      const res = await fetch(`${API_BASE}${path}`, {
+        method,
+        headers,
+        body: body !== null ? JSON.stringify(body) : null,
+      });
+      if (res.status === 401 && auth) {
+        setAdminToken('');
+        isAdminAuthed = false;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || `Request failed (${res.status})`);
+      return data;
+    }
+
+    function openDemoPaymentModal(purpose, payload, amountPaise) {
+      const rupees = Math.round((amountPaise || 0) / 100);
+      return new Promise((resolve, reject) => {
+        document.getElementById('demo-pay-modal')?.remove();
+        const wrap = document.createElement('div');
+        wrap.id = 'demo-pay-modal';
+        wrap.className = 'fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4';
+        wrap.innerHTML = `
+          <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md border border-amber-200 overflow-hidden">
+            <div class="bg-maroon text-gold-pale px-5 py-3.5 flex items-center justify-between">
+              <h4 class="font-bold text-base">Payment Option (Demo Mode)</h4>
+              <button type="button" id="demo-close" class="text-gold-pale hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 space-y-4 text-sm text-stone-700">
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs">
+                Razorpay key set kora nei — <strong>payment ekhon hobe na (no real charge)</strong>. Demo/pending record save hobe.
+              </div>
+              <div class="flex items-center justify-between font-bold text-maroon">
+                <span>${purpose.toUpperCase()} Seva</span>
+                <span>₹${rupees}</span>
+              </div>
+              <div class="space-y-2">
+                <label class="flex items-center gap-2 border rounded-xl p-2.5 cursor-pointer">
+                  <input type="radio" name="dm" value="UPI" checked /> UPI (QR / GPay / PhonePe)
+                </label>
+                <label class="flex items-center gap-2 border rounded-xl p-2.5 cursor-pointer">
+                  <input type="radio" name="dm" value="Card" /> Debit / Credit Card
+                </label>
+                <label class="flex items-center gap-2 border rounded-xl p-2.5 cursor-pointer">
+                  <input type="radio" name="dm" value="NetBanking" /> Net Banking
+                </label>
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button type="button" id="demo-cancel" class="flex-1 border border-stone-300 rounded-xl py-2.5 font-semibold">Cancel</button>
+                <button type="button" id="demo-ok" class="flex-1 bg-saffron hover:bg-orange-600 text-white rounded-xl py-2.5 font-bold">
+                  Confirm (No Charge)
+                </button>
+              </div>
+            </div>
+          </div>`;
+        document.body.appendChild(wrap);
+
+        const close = () => wrap.remove();
+        wrap.querySelector('#demo-close').onclick = () => { close(); reject(new Error('Payment cancelled by user.')); };
+        wrap.querySelector('#demo-cancel').onclick = () => { close(); reject(new Error('Payment cancelled by user.')); };
+        wrap.querySelector('#demo-ok').onclick = async () => {
+          try {
+            const res = await apiRequest('/api/payments/demo-confirm', {
+              method: 'POST',
+              body: { purpose, payload },
+            });
+            close();
+            resolve(res.record);
+          } catch (err) {
+            close();
+            reject(err);
+          }
+        };
+      });
+    }
+
+    function openRazorpayAndConfirm(purpose, payload, customer, onConfirmed) {
+      return new Promise((resolve, reject) => {
+        (async () => {
+          let settled = false;
+          const done = (rec) => {
+            if (!settled) {
+              settled = true;
+              if (typeof onConfirmed === 'function') onConfirmed(rec);
+              resolve(rec);
+            }
+          };
+          const fail = (err) => {
+            if (!settled) {
+              settled = true;
+              reject(err instanceof Error ? err : new Error(String(err || 'Payment failed.')));
+            }
+          };
+
+          let orderData;
+          try {
+            orderData = await apiRequest('/api/payments/create-order', {
+              method: 'POST',
+              body: { purpose, payload },
+            });
+          } catch {
+            try {
+              const rec = await openDemoPaymentModal(purpose, payload, 0);
+              return done(rec);
+            } catch (demoErr) {
+              return fail(demoErr);
+            }
+          }
+
+          if (orderData.mode === 'demo' || !orderData.key_id || typeof window.Razorpay !== 'function') {
+            try {
+              const rec = await openDemoPaymentModal(purpose, payload, orderData.amount);
+              return done(rec);
+            } catch (demoErr) {
+              return fail(demoErr);
+            }
+          }
+
+          const options = {
+            key: orderData.key_id,
+            amount: orderData.amount,
+            currency: orderData.currency || 'INR',
+            name: 'Maa Bargabhima Temple',
+            description: `Temple ${purpose.toUpperCase()} Seva`,
+            order_id: orderData.order_id,
+            prefill: {
+              name: customer.name || '',
+              contact: customer.mobile || '',
+            },
+            notes: {
+              purpose,
+              report_email: ADMIN_EMAIL,
+            },
+            theme: { color: '#5B0A1A' },
+            handler: async (response) => {
+              try {
+                const verified = await apiRequest('/api/payments/verify-and-record', {
+                  method: 'POST',
+                  body: {
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_signature: response.razorpay_signature,
+                  },
+                });
+                done(verified.record);
+              } catch (err) {
+                fail(err);
+              }
+            },
+            modal: {
+              ondismiss: () => fail(new Error('Payment cancelled by user.')),
+            },
+          };
+
+          const rzp = new window.Razorpay(options);
+          rzp.on('payment.failed', (resp) => {
+            fail(new Error(resp?.error?.description || 'Payment failed.'));
+          });
+          rzp.open();
+        })();
+      });
+    }
+
+    function openInfoModal(title, htmlOrText) {
+      document.getElementById('info-modal-title').textContent = title;
+      document.getElementById('info-modal-body').innerHTML = htmlOrText;
+      document.getElementById('info-modal').classList.remove('hidden');
+    }
+
+    let activeAdminTab = 'bhog';
+    let isAdminAuthed = Boolean(getAdminToken());
+    let latestReport = { bhog: [], puja: [], donations: [], bhog_total: 0, puja_total: 0, donations_total: 0 };
+
+    function renderAdminTable() {
+      const bhogRows = latestReport.bhog || [];
+      const pujaRows = latestReport.puja || [];
+      const donRows = latestReport.donations || [];
+
+      document.getElementById('kpi-bhog').textContent = bhogRows.length;
+      document.getElementById('kpi-puja').textContent = pujaRows.length;
+      document.getElementById('kpi-don').textContent = `₹${latestReport.donations_total || 0}`;
+
+      document.querySelectorAll('.admin-tab').forEach((btn) => {
+        const isActive = btn.dataset.tab === activeAdminTab;
+        btn.className = isActive
+          ? 'admin-tab px-4 py-2 rounded-lg text-xs font-bold bg-maroon text-gold-pale'
+          : 'admin-tab px-4 py-2 rounded-lg text-xs font-bold bg-white text-stone-700 border border-stone-200';
+      });
+
+      const thead = document.getElementById('admin-thead');
+      const tbody = document.getElementById('admin-tbody');
+
+      if (activeAdminTab === 'bhog') {
+        thead.innerHTML = '<tr><th class="p-3">ID</th><th class="p-3">Name</th><th class="p-3">Mobile</th><th class="p-3">Mode</th><th class="p-3">Date</th><th class="p-3">Fee</th><th class="p-3">Status</th></tr>';
+        tbody.innerHTML = bhogRows.length
+          ? bhogRows.map((r) => `<tr><td class="p-3 font-mono text-xs">${r.id}</td><td class="p-3">${r.name}</td><td class="p-3">${r.mobile}</td><td class="p-3">${r.mode}</td><td class="p-3">${r.date}</td><td class="p-3">₹${r.fee ?? 20}</td><td class="p-3">${r.payment_status || 'paid'}</td></tr>`).join('')
+          : '<tr><td colspan="7" class="p-4 text-center text-stone-500">No Bhog records for selected date.</td></tr>';
+      } else if (activeAdminTab === 'puja') {
+        thead.innerHTML = '<tr><th class="p-3">ID</th><th class="p-3">Name</th><th class="p-3">Gotra</th><th class="p-3">Date</th><th class="p-3">Mode</th><th class="p-3">Total</th><th class="p-3">Status</th></tr>';
+        tbody.innerHTML = pujaRows.length
+          ? pujaRows.map((r) => `<tr><td class="p-3 font-mono text-xs">${r.id}</td><td class="p-3">${r.name}</td><td class="p-3">${r.gotra}</td><td class="p-3">${r.date}</td><td class="p-3">${r.mode}</td><td class="p-3">₹${r.total}</td><td class="p-3">${r.payment_status || 'paid'}</td></tr>`).join('')
+          : '<tr><td colspan="7" class="p-4 text-center text-stone-500">No Puja records for selected date.</td></tr>';
+      } else {
+        thead.innerHTML = '<tr><th class="p-3">ID</th><th class="p-3">Name</th><th class="p-3">Mobile</th><th class="p-3">Address</th><th class="p-3">Date</th><th class="p-3">Amount</th><th class="p-3">Status</th></tr>';
+        tbody.innerHTML = donRows.length
+          ? donRows.map((r) => `<tr><td class="p-3 font-mono text-xs">${r.id}</td><td class="p-3">${r.name}</td><td class="p-3">${r.mobile}</td><td class="p-3">${r.address}</td><td class="p-3">${r.date}</td><td class="p-3">₹${r.amount}</td><td class="p-3">${r.payment_status || 'paid'}</td></tr>`).join('')
+          : '<tr><td colspan="7" class="p-4 text-center text-stone-500">No Donation records for selected date.</td></tr>';
+      }
+    }
+
+    async function loadAndRenderAdmin() {
+      const dateFilter = document.getElementById('report-date').value || toIsoDate(new Date());
+      try {
+        latestReport = await apiRequest(`/api/admin/report?date=${encodeURIComponent(dateFilter)}`, { auth: true });
+        renderAdminTable();
+      } catch (err) {
+        if (!getAdminToken()) {
+          isAdminAuthed = false;
+          document.getElementById('admin-login-view').classList.remove('hidden');
+          document.getElementById('admin-dashboard-view').classList.add('hidden');
+        }
+        openInfoModal('Report Error', err.message);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyLanguage(localStorage.getItem('bargabhima_lang') || 'en');
+      populateBhogDates();
+      const ROUTES = {
+      '/': ['home', 'history', 'live-aarti', 'bhog-booking', 'puja-booking', 'donations', 'contact-map'],
+      '/history': ['history'],
+      '/live-aarti': ['live-aarti'],
+      '/bhog': ['bhog-booking'],
+      '/puja': ['puja-booking'],
+      '/donate': ['donations'],
+      '/location': ['contact-map'],
+    };
+
+    function getCurrentRoute() {
+      const h = window.location.hash || '#/';
+      const clean = h.startsWith('#') ? h.slice(1) : h;
+      return ROUTES[clean] ? clean : '/';
+    }
+
+    function renderRoute() {
+      const route = getCurrentRoute();
+      const visibleIds = new Set(ROUTES[route]);
+      const allPageIds = ['home', 'history', 'live-aarti', 'bhog-booking', 'puja-booking', 'donations', 'contact-map'];
+
+      allPageIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle('hidden', !visibleIds.has(id));
+      });
+
+      document.querySelectorAll('header nav a[href^="#/"], #mobile-menu a[href^="#/"]').forEach((a) => {
+        const isActive = a.getAttribute('href') === `#${route}`;
+        a.classList.toggle('text-saffron', isActive);
+        a.classList.toggle('font-bold', isActive);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    window.addEventListener('hashchange', renderRoute);
+      const todayIso = toIsoDate(new Date());
+      document.getElementById('puja-date').min = todayIso;
+      document.getElementById('puja-date').value = todayIso;
+      document.getElementById('report-date').value = todayIso;
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      });
+
+      document.getElementById('hero-prev')?.addEventListener('click', () => showSlide(slideIndex - 1));
+      document.getElementById('hero-next')?.addEventListener('click', () => showSlide(slideIndex + 1));
+      dots.forEach((d) => d.addEventListener('click', () => showSlide(Number(d.dataset.slide))));
+
+      const mobileMenu = document.getElementById('mobile-menu');
+      document.getElementById('mobile-menu-btn')?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach((l) => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+      document.getElementById('toggle-sim-btn')?.addEventListener('click', () => {
+        simulateCutoff = !simulateCutoff;
+        document.getElementById('sim-status-text').textContent = simulateCutoff
+          ? 'Current Mode: Simulated 8:15 PM (Tomorrow Bhog Closed)'
+          : 'Current Mode: Real System Clock';
+        populateBhogDates();
+      });
+
+      const pujaOffering = document.getElementById('puja-offering');
+      const pujaAddressWrap = document.getElementById('puja-address-wrap');
+      const pujaAddress = document.getElementById('puja-address');
+      const pujaPayLabel = document.getElementById('puja-pay-label');
+
+      function updatePujaTotal() {
+        const mode = document.querySelector('input[name="pujaMode"]:checked')?.value || 'Puja Only';
+        const withDelivery = mode === 'Puja with Prasad Delivery';
+        pujaAddressWrap?.classList.toggle('hidden', !withDelivery);
+        if (pujaAddress) pujaAddress.required = withDelivery;
+        const offering = Math.max(0, Number(pujaOffering?.value || 0));
+        const delivery = withDelivery ? 60 : 0;
+        const total = 10 + offering + delivery;
+        if (pujaPayLabel) {
+          pujaPayLabel.textContent = withDelivery
+            ? `Pay ₹${total} (₹10 Fee + ₹${offering} Offering + ₹60 Delivery)`
+            : `Pay ₹${total} (₹10 Fee + ₹${offering} Offering)`;
+        }
+      }
+      document.querySelectorAll('input[name="pujaMode"]').forEach((r) => r.addEventListener('change', updatePujaTotal));
+      pujaOffering?.addEventListener('input', updatePujaTotal);
+      updatePujaTotal();
+
+      const donAmount = document.getElementById('don-amount');
+      const donBtnLabel = document.getElementById('don-btn-label');
+      function updateDonLabel() {
+        if (donBtnLabel) {
+          donBtnLabel.textContent = `Proceed to Mandir Payment Gateway (₹${Math.max(1, Number(donAmount?.value || 0))})`;
+        }
+      }
+      document.querySelectorAll('.amt-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          if (donAmount) donAmount.value = chip.dataset.amt;
+          updateDonLabel();
+        });
+      });
+      donAmount?.addEventListener('input', updateDonLabel);
+
+      // BHOG SUBMIT (Razorpay / Demo fallback)
+      const bhogForm = document.getElementById('bhog-form');
+      bhogForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const date = document.getElementById('bhog-date').value;
+        if (!date || isBhogClosedForDate(date)) {
+          openInfoModal('Booking Closed', 'Bhog bookings for the selected date are closed due to the 8:00 PM cutoff.');
+          return;
+        }
+        const payload = {
+          name: document.getElementById('bhog-name').value.trim(),
+          mobile: document.getElementById('bhog-mobile').value.trim(),
+          mode: document.querySelector('input[name="bhogMode"]:checked').value,
+          date,
+        };
+        const submitBtn = bhogForm.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          await openRazorpayAndConfirm('bhog', payload, payload, (record) => {
+            bhogForm.reset();
+            populateBhogDates();
+            openInfoModal(
+              'Bhog Coupon Confirmed',
+              `<p>Coupon ID: <strong>${record.id}</strong></p><p>Date: ${record.date} (${record.mode}) • Amount ₹${record.fee} • Status: <strong>${record.payment_status || 'paid'}</strong></p><p class="text-xs text-stone-500">Ref ID: ${record.payment_id}</p>`
+            );
+          });
+        } catch (err) {
+          openInfoModal('Payment Failed', err.message);
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+          updateBhogWarning();
+        }
+      });
+
+      // PUJA SUBMIT (Razorpay / Demo fallback)
+      const pujaForm = document.getElementById('puja-form');
+      pujaForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const mode = document.querySelector('input[name="pujaMode"]:checked').value;
+        const delivery = mode === 'Puja with Prasad Delivery';
+        const payload = {
+          name: document.getElementById('puja-name').value.trim(),
+          gotra: document.getElementById('puja-gotra').value.trim(),
+          mobile: document.getElementById('puja-mobile').value.trim(),
+          date: document.getElementById('puja-date').value,
+          mode,
+          address: delivery ? pujaAddress.value.trim() : null,
+          offering: Math.max(0, Number(pujaOffering.value || 0)),
+        };
+        const submitBtn = pujaForm.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          await openRazorpayAndConfirm('puja', payload, payload, (record) => {
+            pujaForm.reset();
+            document.getElementById('puja-date').value = todayIso;
+            updatePujaTotal();
+            openInfoModal(
+              'Puja Booking Confirmed',
+              `<p>Booking ID: <strong>${record.id}</strong></p><p>Date: ${record.date} • Total: ₹${record.total} • Status: <strong>${record.payment_status || 'paid'}</strong></p><p class="text-xs text-stone-500">Ref ID: ${record.payment_id}</p>`
+            );
+          });
+        } catch (err) {
+          openInfoModal('Payment Failed', err.message);
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+
+      // DONATION SUBMIT (Razorpay / Demo fallback)
+      const donationForm = document.getElementById('donation-form');
+      donationForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          name: document.getElementById('don-name').value.trim(),
+          mobile: document.getElementById('don-mobile').value.trim(),
+          address: document.getElementById('don-address').value.trim(),
+          amount: Math.max(1, Number(donAmount.value || 0)),
+          date: todayIso,
+        };
+        const submitBtn = donationForm.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          await openRazorpayAndConfirm('donation', payload, payload, (record) => {
+            donationForm.reset();
+            donAmount.value = 501;
+            updateDonLabel();
+            openInfoModal(
+              'Donation Receipt',
+              `<p>Receipt ID: <strong>${record.id}</strong></p><p>Thank you, ${record.name} (₹${record.amount}) • Status: <strong>${record.payment_status || 'paid'}</strong></p><p class="text-xs text-stone-500">Ref ID: ${record.payment_id}</p>`
+            );
+          });
+        } catch (err) {
+          openInfoModal('Payment Failed', err.message);
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+
+      const adminModal = document.getElementById('admin-modal');
+      const openAdmin = () => {
+        isAdminAuthed = Boolean(getAdminToken());
+        adminModal?.classList.remove('hidden');
+        document.getElementById('admin-login-view')?.classList.toggle('hidden', isAdminAuthed);
+        document.getElementById('admin-dashboard-view')?.classList.toggle('hidden', !isAdminAuthed);
+        if (isAdminAuthed) loadAndRenderAdmin();
+      };
+      ['open-admin-top', 'open-admin-mobile', 'open-admin-footer', 'open-admin-footer-link'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('click', openAdmin);
+      });
+      document.getElementById('close-admin-modal')?.addEventListener('click', () => adminModal?.classList.add('hidden'));
+
+      document.getElementById('admin-login-btn')?.addEventListener('click', async () => {
+        const username = document.getElementById('admin-user').value.trim();
+        const password = document.getElementById('admin-pass').value;
+        const errEl = document.getElementById('admin-login-err');
+        try {
+          const data = await apiRequest('/api/admin/login', {
+            method: 'POST',
+            body: { username, password },
+          });
+          setAdminToken(data.token);
+          isAdminAuthed = true;
+          errEl?.classList.add('hidden');
+          openAdmin();
+        } catch (err) {
+          if (errEl) {
+            errEl.textContent = err.message || 'Invalid credentials.';
+            errEl.classList.remove('hidden');
+          }
+        }
+      });
+
+      document.querySelectorAll('.admin-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeAdminTab = btn.dataset.tab;
+          renderAdminTable();
+        });
+      });
+      document.getElementById('report-date')?.addEventListener('change', loadAndRenderAdmin);
+
+      document.getElementById('export-csv-btn')?.addEventListener('click', async () => {
+        const dateFilter = document.getElementById('report-date').value || '';
+        const token = getAdminToken();
+        if (!token) {
+          openInfoModal('Auth Required', 'Please sign in to Admin first.');
+          return;
+        }
+        try {
+          const url = `${API_BASE}/api/admin/report.csv?category=${encodeURIComponent(activeAdminTab)}&date=${encodeURIComponent(dateFilter)}`;
+          const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+          if (!res.ok) throw new Error(`CSV download failed (${res.status})`);
+          const blob = await res.blob();
+          const dlUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = dlUrl;
+          a.download = `bargabhima-${activeAdminTab}-${dateFilter || 'all'}.csv`;
+          a.click();
+          URL.revokeObjectURL(url);
+        } catch (err) {
+          openInfoModal('Export Failed', err.message);
+        }
+      });
+
+      document.getElementById('email-report-btn')?.addEventListener('click', async () => {
+        const dateFilter = document.getElementById('report-date').value || todayIso;
+        try {
+          const out = await apiRequest(`/api/admin/send-report?date=${encodeURIComponent(dateFilter)}`, {
+            method: 'POST',
+            auth: true,
+          });
+          openInfoModal(
+            'Report Dispatch Status',
+            out.sent
+              ? `<p>Report sent to <strong>${out.to}</strong> for ${out.date}.</p>`
+              : `<p>Not emailed: <strong>${out.reason}</strong></p><pre class="text-xs bg-stone-100 p-3 rounded-lg whitespace-pre-wrap">${out.preview || ''}</pre>`
+          );
+        } catch (err) {
+          openInfoModal('Send Failed', err.message);
+        }
+      });
+
+      ['close-info-modal', 'ok-info-modal'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('click', () => document.getElementById('info-modal')?.classList.add('hidden'));
+      });
+    });
+  </script>
+</body>
+</html>
